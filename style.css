@@ -1,0 +1,201 @@
+:root {
+    --bg-color: #1e1e1e;
+    --text-color: #e0e0e0;
+    --panel-bg: #2d2d2d;
+    --border-color: #444;
+    --highlight: #007acc;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.container {
+    max-width: 1200px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--panel-bg);
+    padding: 15px 20px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+h1, h2, h3 {
+    margin: 0;
+}
+
+h2 {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    color: #bbb;
+}
+
+h3 {
+    font-size: 1rem;
+    margin-bottom: 10px;
+    color: #aaa;
+}
+
+button {
+    background-color: var(--highlight);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.2s;
+}
+
+button:hover {
+    background-color: #005f9e;
+}
+
+.controls {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+main {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.matrix-section, .map-section {
+    background-color: var(--panel-bg);
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    flex: 1; /* Both take equal space */
+    min-width: 0; /* Prevent overflow issues */
+    display: flex;
+    flex-direction: column;
+}
+
+.matrix-container {
+    display: grid;
+    gap: 1px;
+    background-color: #333;
+    /* Grid columns will be set by JS */
+    margin-bottom: 15px;
+    width: 100%; /* Fill the section */
+    aspect-ratio: 1; /* Keep it square like the map */
+}
+
+.matrix-cell {
+    width: 100%;
+    height: 100%;
+    border: none;
+    text-align: center;
+    font-size: 0.7em;
+    padding: 0;
+    color: black; /* Default to black for light backgrounds */
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.matrix-cell:focus {
+    outline: 2px solid white;
+    z-index: 10;
+    color: black !important; /* Ensure visibility when editing */
+    background-color: white !important; /* Ensure high contrast when editing */
+}
+
+/* Colors for cells matching the map */
+.cell-0 { background-color: rgb(0, 180, 255); color: white; } /* Deep Water - White text */
+.cell-1 { background-color: rgb(0, 255, 255); } /* Water - Black text */
+.cell-2 { background-color: rgb(236, 226, 198); } /* Sand - Black text */
+.cell-3 { background-color: rgb(9, 143, 57); color: white; } /* Grass - White text */
+.cell-4 { background-color: rgb(81, 58, 42); color: white; } /* Dirt - White text */
+.cell-5 { background-color: rgb(255, 255, 255); } /* Snow - Black text */
+.cell-9 { background-color: rgb(0, 255, 255); } /* Rio - Black text */
+
+.canvas-container {
+    width: 100%;
+    aspect-ratio: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #000;
+}
+
+canvas {
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated; /* Crucial for pixel art look */
+}
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.8rem;
+    color: #bbb;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.color-box {
+    width: 12px;
+    height: 12px;
+    display: inline-block;
+    border: 1px solid #555;
+}
+
+.info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.controls-hint {
+    font-size: 0.8rem;
+    color: #888;
+    margin: 0;
+    margin-left: 10px;
+}
+
+/* Estilos para el visor de plantilla 8x8 */
+.template-grid {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: repeat(8, 1fr);
+    gap: 1px;
+    width: 200px; /* Tamaño fijo para el visor */
+    height: 200px;
+    background-color: #444;
+    border: 2px solid #555;
+}
+
+.template-pixel {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.7em;
+    color: rgba(255, 255, 255, 0.9);
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.8);
+    font-family: monospace;
+}
