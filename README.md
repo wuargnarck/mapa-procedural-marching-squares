@@ -1,6 +1,6 @@
-# Map Generator & Editor
+# Generador de Mapas Procedural (Marching Squares)
 
-Herramienta web interactiva para la generación y edición de mapas de tiles isométricos/top-down basados en matrices numéricas.
+Generador y editor web de mapas isométricos procedurales. Utiliza el algoritmo **Marching Squares** para suavizar bordes de terreno (agua, arena, tierra) en tiempo real. Cuenta con un editor de matriz numérica, sistema de semillas y un visor de plantillas 8x8 para inspeccionar la lógica de tiling. ¡Ideal para devs de RPG y pixel art!
 
 ## Características
 
@@ -21,6 +21,10 @@ Herramienta web interactiva para la generación y edición de mapas de tiles iso
 - `index.html`: Estructura principal de la interfaz.
 - `style.css`: Estilos oscuros (Dark Mode) y diseño de grids.
 - `script.js`: Lógica de generación, renderizado y manejo de eventos.
+
+## Licencia
+
+Este proyecto está bajo la Licencia **MIT** - eres libre de usarlo, modificarlo y distribuirlo gratis.
 
 ## Uso
 
